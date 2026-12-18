@@ -1,0 +1,54 @@
+{
+  "name": "009-content-fallback",
+  "description": "Description taken from page content, cut at a word boundary.",
+  "input": {
+    "site": {
+      "name": "Minimal",
+      "url": "https://minimal.example"
+    },
+    "page": {
+      "path": "/news/a",
+      "title": "News"
+    },
+    "content": {
+      "text": "<p>Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi, lalu memeriksa hasilnya di CI.</p>"
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>News | Minimal</title>",
+      "<meta name=\"description\" content=\"Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi…\">",
+      "<link rel=\"canonical\" href=\"https://minimal.example/news/a\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"News\">",
+      "<meta property=\"og:description\" content=\"Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi…\">",
+      "<meta property=\"og:url\" content=\"https://minimal.example/news/a\">",
+      "<meta property=\"og:site_name\" content=\"Minimal\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"News\">",
+      "<meta name=\"twitter:description\" content=\"Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi…\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://minimal.example/#website\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\"},{\"@type\":\"WebPage\",\"@id\":\"https://minimal.example/news/a#webpage\",\"url\":\"https://minimal.example/news/a\",\"name\":\"News | Minimal\",\"description\":\"Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi…\",\"isPartOf\":{\"@id\":\"https://minimal.example/#website\"}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://minimal.example/#website",
+          "url": "https://minimal.example/",
+          "name": "Minimal"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://minimal.example/news/a#webpage",
+          "url": "https://minimal.example/news/a",
+          "name": "News | Minimal",
+          "description": "Satu SEO adalah toolkit SEO open-source untuk semua stack web. Ia membuat meta tag, JSON-LD, sitemap, robots.txt, dan llms.txt dari satu konfigurasi…",
+          "isPartOf": {
+            "@id": "https://minimal.example/#website"
+          }
+        }
+      ]
+    }
+  }
+}

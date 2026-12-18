@@ -1,0 +1,228 @@
+{
+  "name": "004-article",
+  "description": "Blog article with authors, tags, breadcrumbs and an image.",
+  "input": {
+    "site": {
+      "name": "Satu Digital",
+      "url": "https://satu.example",
+      "description": "Agensi digital di Indonesia.",
+      "locale": "id_ID",
+      "defaultImage": {
+        "url": "/og.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "Satu Digital"
+      },
+      "twitter": {
+        "site": "@satudigital"
+      },
+      "organization": {
+        "name": "Satu Digital",
+        "logo": {
+          "url": "/logo.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://www.instagram.com/example"
+        ]
+      }
+    },
+    "page": {
+      "path": "/blog/strategi-pemasaran",
+      "title": "Strategi Pemasaran Digital",
+      "description": "Panduan strategi pemasaran digital untuk UMKM.",
+      "image": {
+        "url": "/img/pemasaran.jpg",
+        "width": 1600,
+        "height": 900,
+        "alt": "Tim pemasaran"
+      },
+      "article": {
+        "publishedTime": "2026-12-01T09:00:00+07:00",
+        "modifiedTime": "2026-12-10T09:00:00+07:00",
+        "authors": [
+          {
+            "name": "Rina",
+            "url": "/team/rina"
+          }
+        ],
+        "section": "Marketing",
+        "tags": [
+          "pemasaran",
+          "umkm"
+        ],
+        "schemaType": "BlogPosting"
+      },
+      "breadcrumbs": [
+        {
+          "name": "Beranda",
+          "path": "/"
+        },
+        {
+          "name": "Blog",
+          "path": "/blog"
+        },
+        {
+          "name": "Strategi Pemasaran Digital",
+          "path": "/blog/strategi-pemasaran"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Strategi Pemasaran Digital | Satu Digital</title>",
+      "<meta name=\"description\" content=\"Panduan strategi pemasaran digital untuk UMKM.\">",
+      "<link rel=\"canonical\" href=\"https://satu.example/blog/strategi-pemasaran\">",
+      "<meta property=\"og:locale\" content=\"id_ID\">",
+      "<meta property=\"og:type\" content=\"article\">",
+      "<meta property=\"og:title\" content=\"Strategi Pemasaran Digital\">",
+      "<meta property=\"og:description\" content=\"Panduan strategi pemasaran digital untuk UMKM.\">",
+      "<meta property=\"og:url\" content=\"https://satu.example/blog/strategi-pemasaran\">",
+      "<meta property=\"og:site_name\" content=\"Satu Digital\">",
+      "<meta property=\"og:image\" content=\"https://satu.example/img/pemasaran.jpg\">",
+      "<meta property=\"og:image:secure_url\" content=\"https://satu.example/img/pemasaran.jpg\">",
+      "<meta property=\"og:image:width\" content=\"1600\">",
+      "<meta property=\"og:image:height\" content=\"900\">",
+      "<meta property=\"og:image:alt\" content=\"Tim pemasaran\">",
+      "<meta property=\"article:published_time\" content=\"2026-12-01T09:00:00+07:00\">",
+      "<meta property=\"article:modified_time\" content=\"2026-12-10T09:00:00+07:00\">",
+      "<meta property=\"article:section\" content=\"Marketing\">",
+      "<meta property=\"article:tag\" content=\"pemasaran\">",
+      "<meta property=\"article:tag\" content=\"umkm\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<meta name=\"twitter:site\" content=\"@satudigital\">",
+      "<meta name=\"twitter:title\" content=\"Strategi Pemasaran Digital\">",
+      "<meta name=\"twitter:description\" content=\"Panduan strategi pemasaran digital untuk UMKM.\">",
+      "<meta name=\"twitter:image\" content=\"https://satu.example/img/pemasaran.jpg\">",
+      "<meta name=\"twitter:image:alt\" content=\"Tim pemasaran\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://satu.example/#organization\",\"name\":\"Satu Digital\",\"url\":\"https://satu.example/\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://satu.example/#logo\",\"url\":\"https://satu.example/logo.png\",\"contentUrl\":\"https://satu.example/logo.png\",\"width\":512,\"height\":512,\"caption\":\"Satu Digital\"},\"image\":{\"@id\":\"https://satu.example/#logo\"},\"sameAs\":[\"https://www.instagram.com/example\"]},{\"@type\":\"WebSite\",\"@id\":\"https://satu.example/#website\",\"url\":\"https://satu.example/\",\"name\":\"Satu Digital\",\"description\":\"Agensi digital di Indonesia.\",\"publisher\":{\"@id\":\"https://satu.example/#organization\"},\"inLanguage\":\"id-ID\"},{\"@type\":\"ImageObject\",\"@id\":\"https://satu.example/blog/strategi-pemasaran#primaryimage\",\"url\":\"https://satu.example/img/pemasaran.jpg\",\"contentUrl\":\"https://satu.example/img/pemasaran.jpg\",\"width\":1600,\"height\":900,\"caption\":\"Tim pemasaran\"},{\"@type\":\"WebPage\",\"@id\":\"https://satu.example/blog/strategi-pemasaran#webpage\",\"url\":\"https://satu.example/blog/strategi-pemasaran\",\"name\":\"Strategi Pemasaran Digital | Satu Digital\",\"description\":\"Panduan strategi pemasaran digital untuk UMKM.\",\"isPartOf\":{\"@id\":\"https://satu.example/#website\"},\"inLanguage\":\"id-ID\",\"primaryImageOfPage\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#primaryimage\"},\"image\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#primaryimage\"},\"breadcrumb\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#breadcrumb\"},\"datePublished\":\"2026-12-01T09:00:00+07:00\",\"dateModified\":\"2026-12-10T09:00:00+07:00\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://satu.example/blog/strategi-pemasaran#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Beranda\",\"item\":\"https://satu.example/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://satu.example/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Strategi Pemasaran Digital\",\"item\":\"https://satu.example/blog/strategi-pemasaran\"}]},{\"@type\":\"BlogPosting\",\"@id\":\"https://satu.example/blog/strategi-pemasaran#article\",\"isPartOf\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#webpage\"},\"mainEntityOfPage\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#webpage\"},\"headline\":\"Strategi Pemasaran Digital\",\"description\":\"Panduan strategi pemasaran digital untuk UMKM.\",\"datePublished\":\"2026-12-01T09:00:00+07:00\",\"dateModified\":\"2026-12-10T09:00:00+07:00\",\"author\":[{\"@type\":\"Person\",\"name\":\"Rina\",\"url\":\"https://satu.example/team/rina\"}],\"publisher\":{\"@id\":\"https://satu.example/#organization\"},\"image\":{\"@id\":\"https://satu.example/blog/strategi-pemasaran#primaryimage\"},\"articleSection\":\"Marketing\",\"keywords\":[\"pemasaran\",\"umkm\"],\"inLanguage\":\"id-ID\"}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://satu.example/#organization",
+          "name": "Satu Digital",
+          "url": "https://satu.example/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://satu.example/#logo",
+            "url": "https://satu.example/logo.png",
+            "contentUrl": "https://satu.example/logo.png",
+            "width": 512,
+            "height": 512,
+            "caption": "Satu Digital"
+          },
+          "image": {
+            "@id": "https://satu.example/#logo"
+          },
+          "sameAs": [
+            "https://www.instagram.com/example"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://satu.example/#website",
+          "url": "https://satu.example/",
+          "name": "Satu Digital",
+          "description": "Agensi digital di Indonesia.",
+          "publisher": {
+            "@id": "https://satu.example/#organization"
+          },
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://satu.example/blog/strategi-pemasaran#primaryimage",
+          "url": "https://satu.example/img/pemasaran.jpg",
+          "contentUrl": "https://satu.example/img/pemasaran.jpg",
+          "width": 1600,
+          "height": 900,
+          "caption": "Tim pemasaran"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://satu.example/blog/strategi-pemasaran#webpage",
+          "url": "https://satu.example/blog/strategi-pemasaran",
+          "name": "Strategi Pemasaran Digital | Satu Digital",
+          "description": "Panduan strategi pemasaran digital untuk UMKM.",
+          "isPartOf": {
+            "@id": "https://satu.example/#website"
+          },
+          "inLanguage": "id-ID",
+          "primaryImageOfPage": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#primaryimage"
+          },
+          "image": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#primaryimage"
+          },
+          "breadcrumb": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#breadcrumb"
+          },
+          "datePublished": "2026-12-01T09:00:00+07:00",
+          "dateModified": "2026-12-10T09:00:00+07:00"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://satu.example/blog/strategi-pemasaran#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Beranda",
+              "item": "https://satu.example/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://satu.example/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Strategi Pemasaran Digital",
+              "item": "https://satu.example/blog/strategi-pemasaran"
+            }
+          ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://satu.example/blog/strategi-pemasaran#article",
+          "isPartOf": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#webpage"
+          },
+          "mainEntityOfPage": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#webpage"
+          },
+          "headline": "Strategi Pemasaran Digital",
+          "description": "Panduan strategi pemasaran digital untuk UMKM.",
+          "datePublished": "2026-12-01T09:00:00+07:00",
+          "dateModified": "2026-12-10T09:00:00+07:00",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Rina",
+              "url": "https://satu.example/team/rina"
+            }
+          ],
+          "publisher": {
+            "@id": "https://satu.example/#organization"
+          },
+          "image": {
+            "@id": "https://satu.example/blog/strategi-pemasaran#primaryimage"
+          },
+          "articleSection": "Marketing",
+          "keywords": [
+            "pemasaran",
+            "umkm"
+          ],
+          "inLanguage": "id-ID"
+        }
+      ]
+    }
+  }
+}

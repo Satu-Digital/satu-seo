@@ -1,0 +1,71 @@
+{
+  "name": "007-hreflang-pagination",
+  "description": "Alternates, x-default and pagination links.",
+  "input": {
+    "site": {
+      "name": "Minimal",
+      "url": "https://minimal.example",
+      "trailingSlash": true
+    },
+    "page": {
+      "path": "/blog?page=2",
+      "title": "Blog page 2",
+      "alternates": [
+        {
+          "hreflang": "id",
+          "href": "/blog"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://minimal.example/en/blog/"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "/blog"
+        }
+      ],
+      "pagination": {
+        "prev": "/blog",
+        "next": "/blog?page=3"
+      }
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Blog page 2 | Minimal</title>",
+      "<link rel=\"canonical\" href=\"https://minimal.example/blog/?page=2\">",
+      "<link rel=\"alternate\" hreflang=\"id\" href=\"https://minimal.example/blog/\">",
+      "<link rel=\"alternate\" hreflang=\"en\" href=\"https://minimal.example/en/blog/\">",
+      "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://minimal.example/blog/\">",
+      "<link rel=\"prev\" href=\"https://minimal.example/blog/\">",
+      "<link rel=\"next\" href=\"https://minimal.example/blog/?page=3\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"Blog page 2\">",
+      "<meta property=\"og:url\" content=\"https://minimal.example/blog/?page=2\">",
+      "<meta property=\"og:site_name\" content=\"Minimal\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"Blog page 2\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://minimal.example/#website\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\"},{\"@type\":\"WebPage\",\"@id\":\"https://minimal.example/blog/?page=2#webpage\",\"url\":\"https://minimal.example/blog/?page=2\",\"name\":\"Blog page 2 | Minimal\",\"isPartOf\":{\"@id\":\"https://minimal.example/#website\"}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://minimal.example/#website",
+          "url": "https://minimal.example/",
+          "name": "Minimal"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://minimal.example/blog/?page=2#webpage",
+          "url": "https://minimal.example/blog/?page=2",
+          "name": "Blog page 2 | Minimal",
+          "isPartOf": {
+            "@id": "https://minimal.example/#website"
+          }
+        }
+      ]
+    }
+  }
+}

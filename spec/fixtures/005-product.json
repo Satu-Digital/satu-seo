@@ -1,0 +1,161 @@
+{
+  "name": "005-product",
+  "description": "Product with an offer and rating.",
+  "input": {
+    "site": {
+      "name": "Satu Digital",
+      "url": "https://satu.example",
+      "description": "Agensi digital di Indonesia.",
+      "locale": "id_ID",
+      "defaultImage": {
+        "url": "/og.png",
+        "width": 1200,
+        "height": 630,
+        "alt": "Satu Digital"
+      },
+      "twitter": {
+        "site": "@satudigital"
+      },
+      "organization": {
+        "name": "Satu Digital",
+        "logo": {
+          "url": "/logo.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://www.instagram.com/example"
+        ]
+      }
+    },
+    "page": {
+      "path": "/produk/kopi-arabika",
+      "title": "Kopi Arabika Gayo",
+      "description": "Kopi arabika single origin dari Aceh.",
+      "image": "/img/kopi.jpg",
+      "product": {
+        "brand": "Satu Kopi",
+        "sku": "KOPI-001",
+        "offers": {
+          "price": 85000,
+          "priceCurrency": "IDR",
+          "availability": "InStock"
+        },
+        "aggregateRating": {
+          "ratingValue": 4.8,
+          "reviewCount": 120
+        }
+      }
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Kopi Arabika Gayo | Satu Digital</title>",
+      "<meta name=\"description\" content=\"Kopi arabika single origin dari Aceh.\">",
+      "<link rel=\"canonical\" href=\"https://satu.example/produk/kopi-arabika\">",
+      "<meta property=\"og:locale\" content=\"id_ID\">",
+      "<meta property=\"og:type\" content=\"product\">",
+      "<meta property=\"og:title\" content=\"Kopi Arabika Gayo\">",
+      "<meta property=\"og:description\" content=\"Kopi arabika single origin dari Aceh.\">",
+      "<meta property=\"og:url\" content=\"https://satu.example/produk/kopi-arabika\">",
+      "<meta property=\"og:site_name\" content=\"Satu Digital\">",
+      "<meta property=\"og:image\" content=\"https://satu.example/img/kopi.jpg\">",
+      "<meta property=\"og:image:secure_url\" content=\"https://satu.example/img/kopi.jpg\">",
+      "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+      "<meta name=\"twitter:site\" content=\"@satudigital\">",
+      "<meta name=\"twitter:title\" content=\"Kopi Arabika Gayo\">",
+      "<meta name=\"twitter:description\" content=\"Kopi arabika single origin dari Aceh.\">",
+      "<meta name=\"twitter:image\" content=\"https://satu.example/img/kopi.jpg\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://satu.example/#organization\",\"name\":\"Satu Digital\",\"url\":\"https://satu.example/\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://satu.example/#logo\",\"url\":\"https://satu.example/logo.png\",\"contentUrl\":\"https://satu.example/logo.png\",\"width\":512,\"height\":512,\"caption\":\"Satu Digital\"},\"image\":{\"@id\":\"https://satu.example/#logo\"},\"sameAs\":[\"https://www.instagram.com/example\"]},{\"@type\":\"WebSite\",\"@id\":\"https://satu.example/#website\",\"url\":\"https://satu.example/\",\"name\":\"Satu Digital\",\"description\":\"Agensi digital di Indonesia.\",\"publisher\":{\"@id\":\"https://satu.example/#organization\"},\"inLanguage\":\"id-ID\"},{\"@type\":\"ImageObject\",\"@id\":\"https://satu.example/produk/kopi-arabika#primaryimage\",\"url\":\"https://satu.example/img/kopi.jpg\",\"contentUrl\":\"https://satu.example/img/kopi.jpg\"},{\"@type\":\"WebPage\",\"@id\":\"https://satu.example/produk/kopi-arabika#webpage\",\"url\":\"https://satu.example/produk/kopi-arabika\",\"name\":\"Kopi Arabika Gayo | Satu Digital\",\"description\":\"Kopi arabika single origin dari Aceh.\",\"isPartOf\":{\"@id\":\"https://satu.example/#website\"},\"inLanguage\":\"id-ID\",\"primaryImageOfPage\":{\"@id\":\"https://satu.example/produk/kopi-arabika#primaryimage\"},\"image\":{\"@id\":\"https://satu.example/produk/kopi-arabika#primaryimage\"}},{\"@type\":\"Product\",\"@id\":\"https://satu.example/produk/kopi-arabika#product\",\"mainEntityOfPage\":{\"@id\":\"https://satu.example/produk/kopi-arabika#webpage\"},\"name\":\"Kopi Arabika Gayo\",\"description\":\"Kopi arabika single origin dari Aceh.\",\"sku\":\"KOPI-001\",\"brand\":{\"@type\":\"Brand\",\"name\":\"Satu Kopi\"},\"image\":[\"https://satu.example/img/kopi.jpg\"],\"offers\":{\"@type\":\"Offer\",\"price\":\"85000\",\"priceCurrency\":\"IDR\",\"availability\":\"https://schema.org/InStock\",\"url\":\"https://satu.example/produk/kopi-arabika\"},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":4.8,\"reviewCount\":120}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://satu.example/#organization",
+          "name": "Satu Digital",
+          "url": "https://satu.example/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://satu.example/#logo",
+            "url": "https://satu.example/logo.png",
+            "contentUrl": "https://satu.example/logo.png",
+            "width": 512,
+            "height": 512,
+            "caption": "Satu Digital"
+          },
+          "image": {
+            "@id": "https://satu.example/#logo"
+          },
+          "sameAs": [
+            "https://www.instagram.com/example"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://satu.example/#website",
+          "url": "https://satu.example/",
+          "name": "Satu Digital",
+          "description": "Agensi digital di Indonesia.",
+          "publisher": {
+            "@id": "https://satu.example/#organization"
+          },
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://satu.example/produk/kopi-arabika#primaryimage",
+          "url": "https://satu.example/img/kopi.jpg",
+          "contentUrl": "https://satu.example/img/kopi.jpg"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://satu.example/produk/kopi-arabika#webpage",
+          "url": "https://satu.example/produk/kopi-arabika",
+          "name": "Kopi Arabika Gayo | Satu Digital",
+          "description": "Kopi arabika single origin dari Aceh.",
+          "isPartOf": {
+            "@id": "https://satu.example/#website"
+          },
+          "inLanguage": "id-ID",
+          "primaryImageOfPage": {
+            "@id": "https://satu.example/produk/kopi-arabika#primaryimage"
+          },
+          "image": {
+            "@id": "https://satu.example/produk/kopi-arabika#primaryimage"
+          }
+        },
+        {
+          "@type": "Product",
+          "@id": "https://satu.example/produk/kopi-arabika#product",
+          "mainEntityOfPage": {
+            "@id": "https://satu.example/produk/kopi-arabika#webpage"
+          },
+          "name": "Kopi Arabika Gayo",
+          "description": "Kopi arabika single origin dari Aceh.",
+          "sku": "KOPI-001",
+          "brand": {
+            "@type": "Brand",
+            "name": "Satu Kopi"
+          },
+          "image": [
+            "https://satu.example/img/kopi.jpg"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "85000",
+            "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://satu.example/produk/kopi-arabika"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": 4.8,
+            "reviewCount": 120
+          }
+        }
+      ]
+    }
+  }
+}

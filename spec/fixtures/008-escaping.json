@@ -1,0 +1,71 @@
+{
+  "name": "008-escaping",
+  "description": "Hostile text must be escaped in attributes, title and JSON-LD.",
+  "input": {
+    "site": {
+      "name": "Minimal",
+      "url": "https://minimal.example"
+    },
+    "page": {
+      "path": "/x",
+      "title": "A </title><script>alert(1)</script> & \"quotes\"",
+      "description": "\"><img src=x onerror=alert(1)> <!-- & '",
+      "faq": [
+        {
+          "question": "</script><script>alert(1)</script>",
+          "answer": "<b>bold</b> & more"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>A &lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot; | Minimal</title>",
+      "<meta name=\"description\" content=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &lt;!-- &amp; &#39;\">",
+      "<link rel=\"canonical\" href=\"https://minimal.example/x\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"A &lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;\">",
+      "<meta property=\"og:description\" content=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &lt;!-- &amp; &#39;\">",
+      "<meta property=\"og:url\" content=\"https://minimal.example/x\">",
+      "<meta property=\"og:site_name\" content=\"Minimal\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"A &lt;/title&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;\">",
+      "<meta name=\"twitter:description\" content=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &lt;!-- &amp; &#39;\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://minimal.example/#website\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\"},{\"@type\":[\"WebPage\",\"FAQPage\"],\"@id\":\"https://minimal.example/x#webpage\",\"url\":\"https://minimal.example/x\",\"name\":\"A \\u003c/title\\u003e\\u003cscript\\u003ealert(1)\\u003c/script\\u003e \\u0026 \\\"quotes\\\" | Minimal\",\"description\":\"\\\"\\u003e\\u003cimg src=x onerror=alert(1)\\u003e \\u003c!-- \\u0026 '\",\"isPartOf\":{\"@id\":\"https://minimal.example/#website\"},\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"\\u003c/script\\u003e\\u003cscript\\u003ealert(1)\\u003c/script\\u003e\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"\\u003cb\\u003ebold\\u003c/b\\u003e \\u0026 more\"}}]}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://minimal.example/#website",
+          "url": "https://minimal.example/",
+          "name": "Minimal"
+        },
+        {
+          "@type": [
+            "WebPage",
+            "FAQPage"
+          ],
+          "@id": "https://minimal.example/x#webpage",
+          "url": "https://minimal.example/x",
+          "name": "A </title><script>alert(1)</script> & \"quotes\" | Minimal",
+          "description": "\"><img src=x onerror=alert(1)> <!-- & '",
+          "isPartOf": {
+            "@id": "https://minimal.example/#website"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "</script><script>alert(1)</script>",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "<b>bold</b> & more"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

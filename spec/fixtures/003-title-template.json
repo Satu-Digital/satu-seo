@@ -1,0 +1,53 @@
+{
+  "name": "003-title-template",
+  "description": "Custom title template and titleTemplate:false.",
+  "input": {
+    "site": {
+      "name": "Minimal",
+      "url": "https://minimal.example",
+      "titleTemplate": "%site% · %title%"
+    },
+    "page": {
+      "path": "/about/",
+      "title": "About",
+      "description": "About us."
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Minimal · About</title>",
+      "<meta name=\"description\" content=\"About us.\">",
+      "<link rel=\"canonical\" href=\"https://minimal.example/about\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"About\">",
+      "<meta property=\"og:description\" content=\"About us.\">",
+      "<meta property=\"og:url\" content=\"https://minimal.example/about\">",
+      "<meta property=\"og:site_name\" content=\"Minimal\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"About\">",
+      "<meta name=\"twitter:description\" content=\"About us.\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://minimal.example/#website\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\"},{\"@type\":\"WebPage\",\"@id\":\"https://minimal.example/about#webpage\",\"url\":\"https://minimal.example/about\",\"name\":\"Minimal · About\",\"description\":\"About us.\",\"isPartOf\":{\"@id\":\"https://minimal.example/#website\"}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://minimal.example/#website",
+          "url": "https://minimal.example/",
+          "name": "Minimal"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://minimal.example/about#webpage",
+          "url": "https://minimal.example/about",
+          "name": "Minimal · About",
+          "description": "About us.",
+          "isPartOf": {
+            "@id": "https://minimal.example/#website"
+          }
+        }
+      ]
+    }
+  }
+}

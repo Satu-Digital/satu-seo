@@ -1,0 +1,71 @@
+name: "Satu SEO lint"
+description: "Fail pull requests on SEO regressions: noindex in production, missing titles, broken canonicals, invalid JSON-LD, broken links and more."
+author: "Satu Creative Digital"
+branding:
+  icon: "search"
+  color: "green"
+
+inputs:
+  target:
+    description: "A static build folder (e.g. out, dist) or one or more space-separated URLs."
+    required: true
+  base-url:
+    description: "Public site URL, for build folders. Read from the home page canonical when empty."
+    required: false
+    default: ""
+  sitemap:
+    description: "Sitemap URL or file to check as well."
+    required: false
+    default: ""
+  crawl:
+    description: "Follow internal links when the target is a URL (true/false)."
+    required: false
+    default: "false"
+  max-pages:
+    description: "Stop after this many pages."
+    required: false
+    default: "500"
+  config:
+    description: "Path to seo.config.mjs / .js / .json."
+    required: false
+    default: ""
+  env:
+    description: "Environment being checked. noindex is only an error for production."
+    required: false
+    default: "production"
+  max-warnings:
+    description: "Fail when there are more warnings than this. Empty means warnings never fail."
+    required: false
+    default: ""
+  version:
+    description: "Version of @satu-seo/cli to run."
+    required: false
+    default: "latest"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run satu-seo
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+        INPUT_SITEMAP: ${{ inputs.sitemap }}
+        INPUT_CRAWL: ${{ inputs.crawl }}
+        INPUT_MAX_PAGES: ${{ inputs.max-pages }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_ENV: ${{ inputs.env }}
+        INPUT_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        INPUT_VERSION: ${{ inputs.version }}
+      run: |
+        # Inputs are passed through environment variables, never interpolated into the script.
+        args=(lint)
+        read -r -a targets <<< "$INPUT_TARGET"
+        args+=("${targets[@]}")
+        [ -n "$INPUT_BASE_URL" ] && args+=(--base-url "$INPUT_BASE_URL")
+        [ -n "$INPUT_SITEMAP" ] && args+=(--sitemap "$INPUT_SITEMAP")
+        [ "$INPUT_CRAWL" = "true" ] && args+=(--crawl)
+        [ -n "$INPUT_CONFIG" ] && args+=(--config "$INPUT_CONFIG")
+        [ -n "$INPUT_MAX_WARNINGS" ] && args+=(--max-warnings "$INPUT_MAX_WARNINGS")
+        args+=(--max-pages "$INPUT_MAX_PAGES" --env "$INPUT_ENV" --format github)
+        npx --yes "@satu-seo/cli@${INPUT_VERSION}" "${args[@]}"

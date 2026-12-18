@@ -1,0 +1,97 @@
+{
+  "name": "010-local-business",
+  "description": "LocalBusiness organization with address, geo and hours.",
+  "input": {
+    "site": {
+      "name": "Kedai Satu",
+      "url": "https://kedai.example",
+      "locale": "id_ID",
+      "organization": {
+        "type": "LocalBusiness",
+        "name": "Kedai Satu",
+        "telephone": "+62-22-000000",
+        "address": {
+          "streetAddress": "Jl. Contoh No. 1",
+          "addressLocality": "Bandung",
+          "addressRegion": "Jawa Barat",
+          "postalCode": "40111",
+          "addressCountry": "ID"
+        },
+        "geo": {
+          "latitude": -6.9175,
+          "longitude": 107.6191
+        },
+        "openingHours": [
+          "Mo-Sa 08:00-21:00"
+        ],
+        "priceRange": "$$"
+      }
+    },
+    "page": {
+      "path": "/"
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Kedai Satu</title>",
+      "<link rel=\"canonical\" href=\"https://kedai.example/\">",
+      "<meta property=\"og:locale\" content=\"id_ID\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"Kedai Satu\">",
+      "<meta property=\"og:url\" content=\"https://kedai.example/\">",
+      "<meta property=\"og:site_name\" content=\"Kedai Satu\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"Kedai Satu\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"LocalBusiness\",\"@id\":\"https://kedai.example/#organization\",\"name\":\"Kedai Satu\",\"url\":\"https://kedai.example/\",\"telephone\":\"+62-22-000000\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Jl. Contoh No. 1\",\"addressLocality\":\"Bandung\",\"addressRegion\":\"Jawa Barat\",\"postalCode\":\"40111\",\"addressCountry\":\"ID\"},\"openingHours\":[\"Mo-Sa 08:00-21:00\"],\"priceRange\":\"$$\",\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":-6.9175,\"longitude\":107.6191}},{\"@type\":\"WebSite\",\"@id\":\"https://kedai.example/#website\",\"url\":\"https://kedai.example/\",\"name\":\"Kedai Satu\",\"publisher\":{\"@id\":\"https://kedai.example/#organization\"},\"inLanguage\":\"id-ID\"},{\"@type\":\"WebPage\",\"@id\":\"https://kedai.example/#webpage\",\"url\":\"https://kedai.example/\",\"name\":\"Kedai Satu\",\"isPartOf\":{\"@id\":\"https://kedai.example/#website\"},\"inLanguage\":\"id-ID\"}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://kedai.example/#organization",
+          "name": "Kedai Satu",
+          "url": "https://kedai.example/",
+          "telephone": "+62-22-000000",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Contoh No. 1",
+            "addressLocality": "Bandung",
+            "addressRegion": "Jawa Barat",
+            "postalCode": "40111",
+            "addressCountry": "ID"
+          },
+          "openingHours": [
+            "Mo-Sa 08:00-21:00"
+          ],
+          "priceRange": "$$",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": -6.9175,
+            "longitude": 107.6191
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kedai.example/#website",
+          "url": "https://kedai.example/",
+          "name": "Kedai Satu",
+          "publisher": {
+            "@id": "https://kedai.example/#organization"
+          },
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kedai.example/#webpage",
+          "url": "https://kedai.example/",
+          "name": "Kedai Satu",
+          "isPartOf": {
+            "@id": "https://kedai.example/#website"
+          },
+          "inLanguage": "id-ID"
+        }
+      ]
+    }
+  }
+}

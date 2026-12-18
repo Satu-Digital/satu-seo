@@ -1,0 +1,46 @@
+{
+  "name": "001-minimal",
+  "description": "Only the required fields.",
+  "input": {
+    "site": {
+      "name": "Minimal",
+      "url": "https://minimal.example"
+    },
+    "page": {
+      "path": "/"
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Minimal</title>",
+      "<link rel=\"canonical\" href=\"https://minimal.example/\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"Minimal\">",
+      "<meta property=\"og:url\" content=\"https://minimal.example/\">",
+      "<meta property=\"og:site_name\" content=\"Minimal\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"Minimal\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://minimal.example/#website\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\"},{\"@type\":\"WebPage\",\"@id\":\"https://minimal.example/#webpage\",\"url\":\"https://minimal.example/\",\"name\":\"Minimal\",\"isPartOf\":{\"@id\":\"https://minimal.example/#website\"}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://minimal.example/#website",
+          "url": "https://minimal.example/",
+          "name": "Minimal"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://minimal.example/#webpage",
+          "url": "https://minimal.example/",
+          "name": "Minimal",
+          "isPartOf": {
+            "@id": "https://minimal.example/#website"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "satu-seo-example-next",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint:seo": "satu-seo lint out"
+  },
+  "dependencies": {
+    "@satu-seo/core": "*",
+    "@satu-seo/next": "*",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@satu-seo/cli": "*",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "typescript": "~5.9"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@satu-seo/next",
+  "version": "0.1.0",
+  "description": "Satu SEO for Next.js App Router: generateMetadata, JSON-LD, sitemap.ts and robots.ts helpers.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "seo",
+    "nextjs",
+    "next",
+    "metadata",
+    "json-ld",
+    "sitemap"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Satu-Digital/satu-seo.git",
+    "directory": "packages/next"
+  },
+  "dependencies": {
+    "@satu-seo/core": "0.1.0"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

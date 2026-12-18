@@ -1,0 +1,31 @@
+{
+  "name": "@satu-seo/cli",
+  "version": "0.1.0",
+  "description": "Lint the SEO of any website: static build folders or live URLs, locally or in CI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "satu-seo": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "keywords": ["seo", "lint", "cli", "ci", "github-action", "audit"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Satu-Digital/satu-seo.git",
+    "directory": "packages/cli"
+  },
+  "dependencies": {
+    "@satu-seo/rules": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

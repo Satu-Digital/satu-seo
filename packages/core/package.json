@@ -1,0 +1,26 @@
+{
+  "name": "@satu-seo/core",
+  "version": "0.1.0",
+  "description": "Framework-neutral SEO engine: meta tags, JSON-LD graph, sitemaps, robots.txt and llms.txt. Zero dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "keywords": ["seo", "meta-tags", "json-ld", "schema.org", "sitemap", "robots.txt", "llms.txt", "open-graph"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Satu-Digital/satu-seo.git",
+    "directory": "packages/core"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

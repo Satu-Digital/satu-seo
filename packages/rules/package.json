@@ -1,0 +1,41 @@
+{
+  "name": "@satu-seo/rules",
+  "version": "0.1.0",
+  "description": "ESLint-style SEO rules for rendered pages: per-page and site-wide checks with presets and plugins.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "seo",
+    "lint",
+    "audit",
+    "rules",
+    "canonical",
+    "noindex",
+    "sitemap"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Satu-Digital/satu-seo.git",
+    "directory": "packages/rules"
+  },
+  "dependencies": {
+    "@satu-seo/core": "0.1.0",
+    "htmlparser2": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
