@@ -136,4 +136,4 @@ Contributions are welcome: new rules, language packs, adapters and ports. Read [
 
 ## License
 
-[MIT](LICENSE) © Satu Digital
+[MIT](LICENSE) © Satu Digital Creative by Duluin

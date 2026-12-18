@@ -1,6 +1,6 @@
 name: "Satu SEO lint"
 description: "Fail pull requests on SEO regressions: noindex in production, missing titles, broken canonicals, invalid JSON-LD, broken links and more."
-author: "Satu Creative Digital"
+author: "Satu Digital Creative by Duluin"
 branding:
   icon: "search"
   color: "green"
