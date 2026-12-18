@@ -1,0 +1,163 @@
+{
+  "name": "011-contact-page-organization",
+  "description": "ContactPage with FAQ; organization with alternate names, contact point and parent; a custom Service node linked by @id.",
+  "input": {
+    "site": {
+      "name": "Satu Digital Creative",
+      "url": "https://satu.example",
+      "locale": "id_ID",
+      "alternateName": [
+        "SATU",
+        "Duluin Satu"
+      ],
+      "organization": {
+        "name": "Satu Digital Creative",
+        "alternateName": [
+          "SATU",
+          "Duluin Satu"
+        ],
+        "logo": "/logo.webp",
+        "contactPoint": [
+          {
+            "contactType": "customer service",
+            "telephone": "+62-22-000000",
+            "areaServed": "ID",
+            "availableLanguage": [
+              "Indonesian",
+              "English"
+            ]
+          }
+        ],
+        "parentOrganization": {
+          "name": "Duluin",
+          "url": "https://duluin.example"
+        }
+      }
+    },
+    "page": {
+      "path": "/contact",
+      "title": "Kontak",
+      "description": "Hubungi kami untuk konsultasi.",
+      "webPageType": "ContactPage",
+      "faq": [
+        {
+          "question": "Berapa lama pengerjaan website?",
+          "answer": "Biasanya 2–6 minggu."
+        }
+      ],
+      "jsonLd": [
+        {
+          "@type": "Service",
+          "name": "Web Development",
+          "provider": {
+            "@id": "https://satu.example/#organization"
+          }
+        }
+      ]
+    }
+  },
+  "expected": {
+    "html": [
+      "<title>Kontak | Satu Digital Creative</title>",
+      "<meta name=\"description\" content=\"Hubungi kami untuk konsultasi.\">",
+      "<link rel=\"canonical\" href=\"https://satu.example/contact\">",
+      "<meta property=\"og:locale\" content=\"id_ID\">",
+      "<meta property=\"og:type\" content=\"website\">",
+      "<meta property=\"og:title\" content=\"Kontak\">",
+      "<meta property=\"og:description\" content=\"Hubungi kami untuk konsultasi.\">",
+      "<meta property=\"og:url\" content=\"https://satu.example/contact\">",
+      "<meta property=\"og:site_name\" content=\"Satu Digital Creative\">",
+      "<meta name=\"twitter:card\" content=\"summary\">",
+      "<meta name=\"twitter:title\" content=\"Kontak\">",
+      "<meta name=\"twitter:description\" content=\"Hubungi kami untuk konsultasi.\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://satu.example/#organization\",\"name\":\"Satu Digital Creative\",\"url\":\"https://satu.example/\",\"logo\":{\"@type\":\"ImageObject\",\"@id\":\"https://satu.example/#logo\",\"url\":\"https://satu.example/logo.webp\",\"contentUrl\":\"https://satu.example/logo.webp\",\"caption\":\"Satu Digital Creative\"},\"image\":{\"@id\":\"https://satu.example/#logo\"},\"alternateName\":[\"SATU\",\"Duluin Satu\"],\"contactPoint\":[{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+62-22-000000\",\"areaServed\":\"ID\",\"availableLanguage\":[\"Indonesian\",\"English\"]}],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Duluin\",\"url\":\"https://duluin.example/\"}},{\"@type\":\"WebSite\",\"@id\":\"https://satu.example/#website\",\"url\":\"https://satu.example/\",\"name\":\"Satu Digital Creative\",\"alternateName\":[\"SATU\",\"Duluin Satu\"],\"publisher\":{\"@id\":\"https://satu.example/#organization\"},\"inLanguage\":\"id-ID\"},{\"@type\":[\"ContactPage\",\"FAQPage\"],\"@id\":\"https://satu.example/contact#webpage\",\"url\":\"https://satu.example/contact\",\"name\":\"Kontak | Satu Digital Creative\",\"description\":\"Hubungi kami untuk konsultasi.\",\"isPartOf\":{\"@id\":\"https://satu.example/#website\"},\"inLanguage\":\"id-ID\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Berapa lama pengerjaan website?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Biasanya 2–6 minggu.\"}}]},{\"@type\":\"Service\",\"name\":\"Web Development\",\"provider\":{\"@id\":\"https://satu.example/#organization\"}}]}</script>"
+    ],
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://satu.example/#organization",
+          "name": "Satu Digital Creative",
+          "url": "https://satu.example/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://satu.example/#logo",
+            "url": "https://satu.example/logo.webp",
+            "contentUrl": "https://satu.example/logo.webp",
+            "caption": "Satu Digital Creative"
+          },
+          "image": {
+            "@id": "https://satu.example/#logo"
+          },
+          "alternateName": [
+            "SATU",
+            "Duluin Satu"
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "telephone": "+62-22-000000",
+              "areaServed": "ID",
+              "availableLanguage": [
+                "Indonesian",
+                "English"
+              ]
+            }
+          ],
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "Duluin",
+            "url": "https://duluin.example/"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://satu.example/#website",
+          "url": "https://satu.example/",
+          "name": "Satu Digital Creative",
+          "alternateName": [
+            "SATU",
+            "Duluin Satu"
+          ],
+          "publisher": {
+            "@id": "https://satu.example/#organization"
+          },
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": [
+            "ContactPage",
+            "FAQPage"
+          ],
+          "@id": "https://satu.example/contact#webpage",
+          "url": "https://satu.example/contact",
+          "name": "Kontak | Satu Digital Creative",
+          "description": "Hubungi kami untuk konsultasi.",
+          "isPartOf": {
+            "@id": "https://satu.example/#website"
+          },
+          "inLanguage": "id-ID",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Berapa lama pengerjaan website?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Biasanya 2–6 minggu."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "Service",
+          "name": "Web Development",
+          "provider": {
+            "@id": "https://satu.example/#organization"
+          }
+        }
+      ]
+    }
+  }
+}

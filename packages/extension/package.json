@@ -1,0 +1,23 @@
+{
+  "name": "@satu-seo/extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Satu SEO browser extension: see any page the way search engines do.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "icons": "node scripts/icons.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "zip": "node build.mjs --zip"
+  },
+  "dependencies": {
+    "@satu-seo/core": "0.1.0",
+    "@satu-seo/rules": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2"
+  }
+}

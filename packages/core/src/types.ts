@@ -32,10 +32,22 @@ export interface PostalAddress {
   addressCountry?: string;
 }
 
+export interface ContactPointInput {
+  /** For example `customer service` or `sales`. */
+  contactType: string;
+  telephone?: string;
+  email?: string;
+  /** ISO 3166-1 alpha-2 country codes, for example `ID`. */
+  areaServed?: string | string[];
+  availableLanguage?: string[];
+}
+
 export interface OrganizationInput {
   /** Defaults to `Organization`. Use `LocalBusiness` or a subtype for a physical business. */
   type?: "Organization" | "LocalBusiness" | (string & {});
   name: string;
+  /** Other names people search for, for example abbreviations or old brand names. */
+  alternateName?: string[];
   url?: string;
   logo?: ImageInput;
   sameAs?: string[];
@@ -46,6 +58,9 @@ export interface OrganizationInput {
   openingHours?: string[];
   priceRange?: string;
   geo?: { latitude: number; longitude: number };
+  contactPoint?: ContactPointInput[];
+  /** The organization this one belongs to, for example a holding company. */
+  parentOrganization?: { name: string; url?: string };
 }
 
 /** Robots directives. `undefined` means "not set"; unset values are not output. */
@@ -116,6 +131,8 @@ export interface SiteSeo {
   url: string;
   /** Applied to page titles. `%title%` is the page title, `%site%` the site name. Default `%title% | %site%`. */
   titleTemplate?: string;
+  /** Other names of the site, used by Google for the site name in results. */
+  alternateName?: string[];
   /** Title for the home page and for pages without a title. Defaults to `name`. */
   defaultTitle?: string;
   description?: string;
@@ -146,6 +163,11 @@ export interface PageSeo {
   robots?: RobotsDirectives;
   /** Defaults to `website`, or `article` when `article` is given. */
   type?: PageType;
+  /**
+   * schema.org type of the WebPage node: `ContactPage`, `AboutPage`, `CollectionPage`, `ItemPage`, ...
+   * Defaults to `WebPage`. Pages with `faq` also get `FAQPage`.
+   */
+  webPageType?: string;
   /** One image or several. The first one is used for Twitter. */
   image?: ImageInput | ImageInput[];
   alternates?: AlternateLink[];

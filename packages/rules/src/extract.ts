@@ -13,6 +13,12 @@ export interface ExtractOptions {
 
 const collapse = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/**
+ * Infrastructure paths that are never content pages. Cloudflare, for example, rewrites
+ * `mailto:` links to `/cdn-cgi/l/email-protection`, which deliberately returns 404 to bots.
+ */
+const INFRASTRUCTURE_PATH = /^\/cdn-cgi\//;
+
 function resolve(href: string, base: string): string | undefined {
   try {
     const url = new URL(href.trim(), base);
@@ -34,6 +40,7 @@ export function extractPage(html: string, options: ExtractOptions): PageSnapshot
     canonicals: [],
     alternates: [],
     h1s: [],
+    headings: [],
     images: [],
     links: [],
     jsonLd: [],
@@ -43,7 +50,7 @@ export function extractPage(html: string, options: ExtractOptions): PageSnapshot
 
   let base = options.url;
   let svgDepth = 0;
-  let capture: { kind: "title" | "h1" | "jsonld"; text: string } | null = null;
+  let capture: { kind: "title" | "heading" | "jsonld"; text: string; level?: number } | null = null;
   const rawLinks: Array<{ href: string; rel?: string }> = [];
   const rawCanonicals: string[] = [];
   const rawAlternates: Array<{ hreflang: string; href: string }> = [];
@@ -64,7 +71,12 @@ export function extractPage(html: string, options: ExtractOptions): PageSnapshot
             capture = { kind: "title", text: "" };
             break;
           case "h1":
-            capture = { kind: "h1", text: "" };
+          case "h2":
+          case "h3":
+          case "h4":
+          case "h5":
+          case "h6":
+            capture = { kind: "heading", text: "", level: Number(name[1]) };
             break;
           case "script":
             if ((attrs.type ?? "").trim().toLowerCase() === "application/ld+json") capture = { kind: "jsonld", text: "" };
@@ -101,7 +113,11 @@ export function extractPage(html: string, options: ExtractOptions): PageSnapshot
         }
         if (svgDepth > 0 || !capture) return;
         if (name === "title" && capture.kind === "title") page.titles.push(collapse(decode(capture.text)));
-        else if (name === "h1" && capture.kind === "h1") page.h1s.push(collapse(decode(capture.text)));
+        else if (/^h[1-6]$/.test(name) && capture.kind === "heading") {
+          const text = collapse(decode(capture.text));
+          page.headings.push({ level: capture.level!, text });
+          if (capture.level === 1) page.h1s.push(text);
+        }
         else if (name === "script" && capture.kind === "jsonld") page.jsonLd.push(capture.text.trim());
         else return;
         capture = null;
@@ -124,7 +140,7 @@ export function extractPage(html: string, options: ExtractOptions): PageSnapshot
     const href = decode(link.href).trim();
     if (!href || /^(mailto|tel|javascript|data|sms):/i.test(href) || href.startsWith("#")) continue;
     const abs = resolve(href, base);
-    if (!abs || !/^https?:/.test(abs)) continue;
+    if (!abs || !/^https?:/.test(abs) || INFRASTRUCTURE_PATH.test(new URL(abs).pathname)) continue;
     page.links.push({ href: abs, ...(link.rel ? { rel: link.rel } : {}), internal: new URL(abs).origin === origin });
   }
   return page;

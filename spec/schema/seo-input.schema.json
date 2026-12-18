@@ -109,6 +109,17 @@
             "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
             "longitude": { "type": "number", "minimum": -180, "maximum": 180 }
           }
+        },
+        "alternateName": { "type": "array", "items": { "type": "string" } },
+        "contactPoint": { "type": "array", "items": { "$ref": "#/$defs/contactPoint" } },
+        "parentOrganization": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "url": { "$ref": "#/$defs/url" }
+          }
         }
       }
     },
@@ -132,7 +143,8 @@
         "organization": { "$ref": "#/$defs/organization" },
         "robots": { "$ref": "#/$defs/robots" },
         "trailingSlash": { "oneOf": [{ "type": "boolean" }, { "const": "preserve" }] },
-        "facebookAppId": { "type": "string" }
+        "facebookAppId": { "type": "string" },
+        "alternateName": { "type": "array", "items": { "type": "string" } }
       }
     },
     "page": {
@@ -218,7 +230,20 @@
           "additionalProperties": false,
           "properties": { "prev": { "type": "string" }, "next": { "type": "string" } }
         },
-        "jsonLd": { "type": "array", "items": { "type": "object" } }
+        "jsonLd": { "type": "array", "items": { "type": "object" } },
+        "webPageType": { "type": "string", "pattern": "^[A-Z][A-Za-z]*$" }
+      }
+    },
+    "contactPoint": {
+      "type": "object",
+      "required": ["contactType"],
+      "additionalProperties": false,
+      "properties": {
+        "contactType": { "type": "string" },
+        "telephone": { "type": "string" },
+        "email": { "type": "string" },
+        "areaServed": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "availableLanguage": { "type": "array", "items": { "type": "string" } }
       }
     }
   }

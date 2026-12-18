@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveSeo, type SiteSeo } from "@satu-seo/core";
+import { jsonLdIds, resolveSeo, type SiteSeo } from "@satu-seo/core";
 
 const site: SiteSeo = {
   name: "Satu Digital",
@@ -118,5 +118,44 @@ describe("JSON-LD graph", () => {
   it("appends custom nodes", () => {
     const graph = resolveSeo({ site, page: { path: "/", jsonLd: [{ "@type": "Event", name: "Launch" }] } }).jsonLd["@graph"];
     expect(byType(graph, "Event")).toEqual({ "@type": "Event", name: "Launch" });
+  });
+});
+
+describe("JSON-LD: organization details, page types and ids", () => {
+  it("adds alternate names, contact points and a parent organization", () => {
+    const graph = resolveSeo({
+      site: {
+        ...site,
+        alternateName: ["SATU"],
+        organization: {
+          name: "Satu Digital",
+          alternateName: ["SATU", "Duluin Satu"],
+          contactPoint: [{ contactType: "customer service", telephone: "+62-22-000000" }],
+          parentOrganization: { name: "Duluin", url: "https://duluin.example" },
+        },
+      },
+      page: { path: "/" },
+    }).jsonLd["@graph"];
+    const org = byType(graph, "Organization")!;
+    expect(org.alternateName).toEqual(["SATU", "Duluin Satu"]);
+    expect(org.contactPoint).toEqual([{ "@type": "ContactPoint", contactType: "customer service", telephone: "+62-22-000000" }]);
+    expect(org.parentOrganization).toEqual({ "@type": "Organization", name: "Duluin", url: "https://duluin.example/" });
+    expect(byType(graph, "WebSite")!.alternateName).toEqual(["SATU"]);
+  });
+
+  it("sets the WebPage type, keeping FAQPage when there is an FAQ", () => {
+    const contact = resolveSeo({ site, page: { path: "/contact", webPageType: "ContactPage" } }).jsonLd["@graph"];
+    expect(byType(contact, "ContactPage")!["@type"]).toBe("ContactPage");
+    const withFaq = resolveSeo({ site, page: { path: "/c", webPageType: "ContactPage", faq: [{ question: "Q", answer: "A" }] } }).jsonLd["@graph"];
+    expect(byType(withFaq, "ContactPage")!["@type"]).toEqual(["ContactPage", "FAQPage"]);
+  });
+
+  it("jsonLdIds matches the ids in the generated graph", () => {
+    const page = { path: "/services/web?ref=x" };
+    const ids = jsonLdIds(site, page);
+    const graph = resolveSeo({ site, page: { ...page, jsonLd: [{ "@type": "Service", provider: { "@id": ids.organization } }] } }).jsonLd["@graph"];
+    expect(byType(graph, "Organization")!["@id"]).toBe(ids.organization);
+    expect(byType(graph, "WebPage")!["@id"]).toBe(ids.webpage);
+    expect(ids.webpage).toBe("https://satu.example/services/web#webpage");
   });
 });

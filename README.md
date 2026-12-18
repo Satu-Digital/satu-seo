@@ -17,6 +17,7 @@
 | [`@satu-seo/rules`](packages/rules) | The rules engine: extract facts from rendered HTML and run page and site-wide rules. |
 | [`@satu-seo/cli`](packages/cli) | `satu-seo lint` for build folders and live URLs, with pretty, JSON and GitHub annotation output. |
 | [`@satu-seo/next`](packages/next) | Next.js App Router: `generateMetadata`, `<JsonLd>`, `sitemap.ts` and `robots.ts` helpers. |
+| [`extension`](packages/extension) | Chrome side panel: indexability, server HTML vs. rendered page, Google and link previews, JSON-LD, robots.txt and AI crawlers, sitemap and llms.txt for any website. |
 | [`action/`](action) | GitHub Action wrapping the CLI. |
 | [`spec/`](spec) | The language-neutral contract: JSON Schema and golden fixtures every port must pass. |
 

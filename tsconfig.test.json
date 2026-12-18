@@ -8,5 +8,6 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "include": ["packages/*/test/**/*.ts", "packages/*/src/**/*.ts"]
+  "include": ["packages/*/test/**/*.ts", "packages/*/src/**/*.ts"],
+  "exclude": ["packages/extension/**"]
 }

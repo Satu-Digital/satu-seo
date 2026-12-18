@@ -1,6 +1,6 @@
 import { cleanText, stripTags } from "./escape.js";
-import type { JsonLdDocument, OrganizationInput, PersonInput, ResolvedImage, ResolvedSeo, SeoInput } from "./types.js";
-import { absoluteUrl, canonicalUrl, pageUrl } from "./url.js";
+import type { JsonLdDocument, OrganizationInput, PageSeo, PersonInput, ResolvedImage, ResolvedSeo, SeoInput, SiteSeo } from "./types.js";
+import { absoluteUrl, canonicalUrl, pageUrl, parseSiteUrl } from "./url.js";
 
 type Node = Record<string, unknown>;
 
@@ -47,6 +47,7 @@ function organizationNode(id: string, logoId: string, org: OrganizationInput, si
     url: org.url ? absoluteUrl(siteUrl, org.url) : siteRoot,
     logo,
     image: logo ? { "@id": logoId } : undefined,
+    alternateName: org.alternateName,
     sameAs: org.sameAs,
     email: org.email,
     telephone: org.telephone,
@@ -54,7 +55,50 @@ function organizationNode(id: string, logoId: string, org: OrganizationInput, si
     openingHours: org.openingHours,
     priceRange: org.priceRange,
     geo: org.geo ? { "@type": "GeoCoordinates", latitude: org.geo.latitude, longitude: org.geo.longitude } : undefined,
+    contactPoint: org.contactPoint?.map((cp) => compact({ "@type": "ContactPoint", ...cp })),
+    parentOrganization: org.parentOrganization
+      ? compact({
+          "@type": "Organization",
+          name: cleanText(org.parentOrganization.name),
+          url: org.parentOrganization.url ? absoluteUrl(siteUrl, org.parentOrganization.url) : undefined,
+        })
+      : undefined,
   });
+}
+
+export interface JsonLdIds {
+  organization: string;
+  logo: string;
+  website: string;
+  webpage: string;
+  primaryImage: string;
+  breadcrumb: string;
+  article: string;
+  product: string;
+}
+
+/**
+ * The `@id` of every node Satu SEO puts in the graph. Use it to link your own nodes
+ * (passed in `page.jsonLd`) to the generated ones, for example a Service whose
+ * `provider` is `{ "@id": ids.organization }`.
+ */
+export function jsonLdIds(site: SiteSeo, page: Pick<PageSeo, "path" | "canonical" | "pagination">): JsonLdIds {
+  const siteUrl = parseSiteUrl(site.url);
+  const trailingSlash = site.trailingSlash ?? false;
+  const base = canonicalUrl(siteUrl, "/", { trailingSlash }).replace(/\/$/, "");
+  const canonical = page.canonical
+    ? canonicalUrl(siteUrl, page.canonical, { trailingSlash: "preserve", keepQuery: true })
+    : canonicalUrl(siteUrl, page.path, { trailingSlash, keepQuery: Boolean(page.pagination) });
+  return {
+    organization: `${base}/#organization`,
+    logo: `${base}/#logo`,
+    website: `${base}/#website`,
+    webpage: `${canonical}#webpage`,
+    primaryImage: `${canonical}#primaryimage`,
+    breadcrumb: `${canonical}#breadcrumb`,
+    article: `${canonical}#article`,
+    product: `${canonical}#product`,
+  };
 }
 
 function personNode(person: string | PersonInput, siteUrl: URL): Node {
@@ -76,20 +120,9 @@ function personNode(person: string | PersonInput, siteUrl: URL): Node {
 export function buildJsonLd(input: SeoInput, resolved: ResolvedSeo, siteUrl: URL): JsonLdDocument {
   const { site, page } = input;
   const siteRoot = canonicalUrl(siteUrl, "/", { trailingSlash: site.trailingSlash ?? false });
-  const base = siteRoot.replace(/\/$/, "");
   const language = localeToLanguage(site.locale);
   const canonical = resolved.canonical;
-
-  const ids = {
-    organization: `${base}/#organization`,
-    logo: `${base}/#logo`,
-    website: `${base}/#website`,
-    webpage: `${canonical}#webpage`,
-    primaryImage: `${canonical}#primaryimage`,
-    breadcrumb: `${canonical}#breadcrumb`,
-    article: `${canonical}#article`,
-    product: `${canonical}#product`,
-  };
+  const ids = jsonLdIds(site, page);
 
   const graph: Node[] = [];
   const org = site.organization;
@@ -101,6 +134,7 @@ export function buildJsonLd(input: SeoInput, resolved: ResolvedSeo, siteUrl: URL
       "@id": ids.website,
       url: siteRoot,
       name: cleanText(site.name),
+      alternateName: site.alternateName,
       description: site.description ? cleanText(site.description) : undefined,
       publisher: org ? { "@id": ids.organization } : undefined,
       inLanguage: language,
@@ -111,9 +145,10 @@ export function buildJsonLd(input: SeoInput, resolved: ResolvedSeo, siteUrl: URL
   if (primaryImage) graph.push(imageNode(ids.primaryImage, primaryImage));
 
   const faq = page.faq ?? [];
+  const pageType = page.webPageType ?? "WebPage";
   graph.push(
     compact({
-      "@type": faq.length ? ["WebPage", "FAQPage"] : "WebPage",
+      "@type": faq.length && pageType !== "FAQPage" ? [pageType, "FAQPage"] : pageType,
       "@id": ids.webpage,
       url: canonical,
       name: resolved.title,

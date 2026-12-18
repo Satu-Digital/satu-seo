@@ -21,6 +21,8 @@ export interface PageSnapshot {
   canonicals: string[];
   alternates: Array<{ hreflang: string; href: string }>;
   h1s: string[];
+  /** Every h1–h6 in document order. */
+  headings: Array<{ level: number; text: string }>;
   images: Array<{ src: string; alt: string | null }>;
   /** `<a href>` links, absolute and without fragment. */
   links: Array<{ href: string; rel?: string; internal: boolean }>;

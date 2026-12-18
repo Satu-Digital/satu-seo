@@ -9,3 +9,5 @@ out/
 !.env.example
 .DS_Store
 .vitest/
+dist-dev/
+packages/extension/release/

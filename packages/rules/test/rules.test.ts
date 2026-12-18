@@ -30,7 +30,7 @@ describe("extractPage", () => {
     const snap = extractPage(
       `<html lang="en"><head><title>A &amp; B</title><meta name="Description" content="d &quot;x&quot;"><link rel="canonical" href="/a"><base href="https://satu.example/base/"></head>
        <body><svg><title>icon</title></svg><h1> Hello <b>world</b> </h1><img src="x.png"><img src="y.png" alt="">
-       <a href="next">n</a><a href="#top">t</a><a href="mailto:a@b.c">m</a><a href="https://other.example/">o</a>
+       <a href="next">n</a><a href="#top">t</a><a href="mailto:a@b.c">m</a><a href="https://other.example/">o</a><a href="/cdn-cgi/l/email-protection#abc">e</a>
        <script type="application/ld+json">{"@context":"https://schema.org","@type":"Thing","name":"</b>"}</script></body></html>`,
       { url: `${ORIGIN}/a` },
     );
@@ -38,6 +38,7 @@ describe("extractPage", () => {
     expect(snap.metas).toContainEqual({ name: "description", content: 'd "x"' });
     expect(snap.canonicals).toEqual([`${ORIGIN}/a`]);
     expect(snap.h1s).toEqual(["Hello world"]);
+    expect(snap.headings).toEqual([{ level: 1, text: "Hello world" }]);
     expect(snap.images).toEqual([{ src: "x.png", alt: null }, { src: "y.png", alt: "" }]);
     expect(snap.links).toEqual([
       { href: `${ORIGIN}/base/next`, internal: true },

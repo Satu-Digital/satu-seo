@@ -1,0 +1,8 @@
+# Kopi Satu
+
+> Specialty coffee roastery and café in Bandung.
+
+## Pages
+
+- [Menu](https://kopi-satu.example/menu): drinks and beans
+- [Blog](https://kopi-satu.example/blog): brewing guides

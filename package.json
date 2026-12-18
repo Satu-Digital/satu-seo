@@ -9,19 +9,22 @@
     "packages/rules",
     "packages/cli",
     "packages/next",
+    "packages/extension",
     "examples/*"
   ],
   "scripts": {
     "build": "tsc -b packages/core packages/rules packages/cli packages/next",
     "clean": "tsc -b --clean packages/core packages/rules packages/cli packages/next",
-    "typecheck": "npm run build && tsc -p tsconfig.test.json",
+    "typecheck": "npm run build && tsc -p tsconfig.test.json && tsc -p packages/extension/tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "fixtures:update": "npm run build && node scripts/update-fixtures.mjs",
     "example:build": "npm run build -w examples/next-app",
     "example:lint": "node packages/cli/dist/bin.js lint examples/next-app/out --config examples/next-app/seo.config.mjs",
     "changeset": "changeset",
-    "release": "npm run build && changeset publish"
+    "release": "npm run build && changeset publish",
+    "extension:build": "npm run build && npm run build -w @satu-seo/extension",
+    "extension:dev": "npm run build && npm run dev -w @satu-seo/extension"
   },
   "engines": {
     "node": ">=20"
