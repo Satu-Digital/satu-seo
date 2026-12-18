@@ -1,6 +1,6 @@
 {
   "name": "@satu-seo/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lint the SEO of any website: static build folders or live URLs, locally or in CI.",
   "license": "MIT",
   "type": "module",
@@ -23,7 +23,7 @@
     "directory": "packages/cli"
   },
   "dependencies": {
-    "@satu-seo/rules": "0.1.0"
+    "@satu-seo/rules": "0.2.0"
   },
   "engines": {
     "node": ">=20"

@@ -1,6 +1,6 @@
 {
   "name": "@satu-seo/rules",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ESLint-style SEO rules for rendered pages: per-page and site-wide checks with presets and plugins.",
   "license": "MIT",
   "type": "module",
@@ -32,7 +32,7 @@
     "directory": "packages/rules"
   },
   "dependencies": {
-    "@satu-seo/core": "0.1.0",
+    "@satu-seo/core": "0.2.0",
     "htmlparser2": "^12.0.0"
   },
   "engines": {

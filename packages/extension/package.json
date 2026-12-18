@@ -13,8 +13,8 @@
     "zip": "node build.mjs --zip"
   },
   "dependencies": {
-    "@satu-seo/core": "0.1.0",
-    "@satu-seo/rules": "0.1.0"
+    "@satu-seo/core": "0.2.0",
+    "@satu-seo/rules": "0.2.0"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.10",

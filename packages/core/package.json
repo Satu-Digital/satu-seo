@@ -1,6 +1,6 @@
 {
   "name": "@satu-seo/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-neutral SEO engine: meta tags, JSON-LD graph, sitemaps, robots.txt and llms.txt. Zero dependencies.",
   "license": "MIT",
   "type": "module",
